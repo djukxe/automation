@@ -1,0 +1,30 @@
+{
+  "exceptions": [
+    {
+      "ticket": "NPE-401",
+      "processed_at": "2026-11-27T10:12:00+09:00",
+      "resolution": "Applied",
+      "namespace": "team-a-dev",
+      "deployments": ["api"],
+      "from": "2026-11-28T18:00:00+09:00",
+      "until": "2026-12-06T09:00:00+09:00",
+      "scope": ["nights", "weekends"],
+      "requester": "j.doe",
+      "processed_by": "a.team-member",
+      "superseded_by": "NPE-456"
+    },
+    {
+      "ticket": "NPE-456",
+      "processed_at": "2026-12-03T09:40:00+09:00",
+      "resolution": "Applied",
+      "namespace": "team-a-dev",
+      "deployments": ["api", "worker"],
+      "from": "2026-12-05T18:00:00+09:00",
+      "until": "2026-12-12T09:00:00+09:00",
+      "scope": ["nights", "weekends"],
+      "requester": "j.doe",
+      "processed_by": "a.team-member",
+      "superseded_by": null
+    }
+  ]
+}

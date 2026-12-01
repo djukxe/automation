@@ -1,0 +1,29 @@
+# Deployment-level exception written by the bot.
+# Jenkins scale-down skips this deployment while
+# from <= now <= until.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: team-a-dev
+  labels:
+    ops.example.com/scale-exception: "true"
+  annotations:
+    ops.example.com/scale-exception-ticket: "NPE-456"
+    ops.example.com/scale-exception-from: "2026-12-05T18:00:00+09:00"
+    ops.example.com/scale-exception-until: "2026-12-12T09:00:00+09:00"
+    ops.example.com/scale-exception-scope: "nights,weekends"
+---
+# Namespace-level exception: applies to every deployment in the namespace
+# unless a deployment carries its own exception.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-c-uat
+  labels:
+    ops.example.com/scale-exception: "true"
+  annotations:
+    ops.example.com/scale-exception-ticket: "NPE-470"
+    ops.example.com/scale-exception-from: "2026-12-06T00:00:00+09:00"
+    ops.example.com/scale-exception-until: "2026-12-08T09:00:00+09:00"
+    ops.example.com/scale-exception-scope: "weekends"
