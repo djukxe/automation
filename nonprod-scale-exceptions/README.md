@@ -43,6 +43,11 @@ exceptions enforced by a bot and tracked in a Confluence inventory.
 
 ## Flow 1: request and processing
 
+![Request and processing flow](docs/flow-1-request.svg)
+
+<details>
+<summary>Mermaid source</summary>
+
 ```mermaid
 flowchart TD
     A[User raises Jira ticket<br/>namespace, deployments, start, end, reason] --> B[Team processes ticket]
@@ -55,11 +60,18 @@ flowchart TD
     D -. error .-> I[Bot comments error<br/>moves ticket to Done / Failed]
 ```
 
+</details>
+
 If the exception window has already started and the target is currently
 scaled down, the bot scales it up right away, using the existing replica
 label.
 
 ## Flow 2: nightly scale-down
+
+![Nightly scale-down flow](docs/flow-2-scale-down.svg)
+
+<details>
+<summary>Mermaid source</summary>
 
 ```mermaid
 flowchart TD
@@ -69,11 +81,18 @@ flowchart TD
     D --> E[Morning scale-up<br/>restores labeled deployments only]
 ```
 
+</details>
+
 The pipeline checks the `until` timestamp itself rather than trusting that
 the label is present. If the bot is down, an expired exception still stops
 applying that night.
 
 ## Flow 3: reconcile and inventory
+
+![Reconcile and inventory flow](docs/flow-3-reconcile.svg)
+
+<details>
+<summary>Mermaid source</summary>
 
 ```mermaid
 flowchart TD
@@ -83,6 +102,8 @@ flowchart TD
     B --> E[Comment on ticket when exception expires<br/>status unchanged]
     B --> F[Publish Confluence inventory]
 ```
+
+</details>
 
 Jira is not part of the reconcile loop, so editing old tickets cannot change
 the cluster.
