@@ -200,3 +200,11 @@ the end of each reconcile run.
   project and the inventory page.
 - Rotate credentials. Make every bot action idempotent, so running it twice
   does no harm.
+
+## Codebase analysis prompt
+
+[`prompts/codebase-analysis.md`](prompts/codebase-analysis.md) is a prompt
+for a coding agent such as Claude Code. Run it against the real bot and
+Jenkins codebases to get a current-state map, a gap analysis against this
+design, risks, proposed changes, and a rollout plan. The report it writes
+may describe internal systems, so review it before committing.
